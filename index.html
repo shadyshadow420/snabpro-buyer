@@ -1,43 +1,12 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Заявка №853933 · СнабПро</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
-</head>
-<body>
-<header><div class="wrap bar">
-<div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="#ff611c"><path d="M1 9 18 0l17 9-17 9zM1 13l15 8v15L1 28zM20 21l15-8v7l-15 8zm0 11 15-8v4l-15 8z"/></svg>СнабПро</div>
-<span class="subtitle">Кабинет покупателя</span>
-<label class="demo"><i data-icon="settings"></i>Демо<span>режим</span><i data-icon="down"></i>
-<select id="scene" aria-label="Демонстрация этапов заявки">
-<option value="0">Заявка принята</option>
-<option value="1" selected>Подбор товаров</option>
-<option value="2">Предложение готово</option>
-<option value="3">Отгружено</option>
-</select></label>
-<button class="avatar" aria-label="Реквизиты покупателя" data-profile>УП</button>
-</div></header>
-<main class="wrap" hidden>
-<div class="heading"><h1></h1><span id="badge"></span></div>
-<button class="company" data-profile><i data-icon="building"></i><span id="buyer"></span><i data-icon="down"></i></button>
-<section class="overview" aria-live="polite">
-<article class="progress"><div class="intro"><h2 id="status"></h2><p id="message"></p></div><ol></ol></article>
-<article class="bill"><div class="line"><strong id="billTitle"></strong><small id="paid"></small></div>
-<div id="amount"></div><p id="note"></p>
-<a download id="invoice"><i data-icon="download"></i>Скачать счёт <span>PDF</span></a>
-</article>
-</section>
-<section class="products">
-<div class="tools"><h2>Состав заявки</h2><div id="filters"></div>
-<label class="search"><i data-icon="search"></i><input type="search" placeholder="Поиск по товарам" aria-label="Поиск по товарам"></label></div>
-<table><thead><tr><th>№</th><th>Ваша заявка</th><th>Предложение поставщика</th><th>Кол-во</th><th>Цена за ед.</th><th>Сумма</th><th id="eta"></th></tr></thead><tbody></tbody></table>
-<div id="empty" hidden>Товары не найдены. <button>Сбросить фильтры</button></div>
-<div class="summary"></div>
-</section>
-<footer>Учебная заявка · Счёт не предназначен для оплаты</footer>
-</main>
-<dialog aria-labelledby="profile"><form method="dialog"><button aria-label="Закрыть">×</button></form><h2 id="profile">Реквизиты плательщика</h2><dl></dl></dialog>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заявка №853933 · СнабПро</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

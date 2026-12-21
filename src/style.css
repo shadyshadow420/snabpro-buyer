@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-sm: 621px;
+  --breakpoint-md: 901px;
+  --breakpoint-lg: 1101px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --color-accent: #fa5a12;
+  --color-ink: #202126;
+  --color-muted: #646971;
+  --color-line: #e6e6e6;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f6f7f8] text-ink text-sm font-medium leading-normal;
+    font-family: Manrope, Arial, sans-serif;
+  }
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+  svg {
+    @apply shrink-0;
+  }
+  h2 {
+    @apply text-[19px] sm:text-[22px] tracking-[-.7px] font-extrabold;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-[calc(100%-28px)] sm:w-[94%] lg:w-[92%] max-w-[1216px];
+  }
+  .card {
+    @apply bg-white border border-line rounded-2xl sm:rounded-[20px] shadow-[0_2px_4px_#23201b03];
+  }
+  .badge {
+    @apply flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-full bg-[#ffe8d6] text-[#ae4206] w-fit;
+  }
+}
+
+.progress {
+  background:
+    url("/pipes.svg") right 3% top 4px / min(40%, 300px) auto no-repeat,
+    linear-gradient(112deg, #fff3e8, #ffe3cb);
+  border-color: #ffdfc5;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url(/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(/manrope-cyrillic-wght-normal.woff2);
+  font-weight: 200 800;
+  unicode-range: U+0400-04FF;
+}
+
+li {
+  position: relative;
+  font-size: 13px;
+  font-weight: 650;
+  color: #78695f;
+  flex: 1;
+}
+li:last-child {
+  flex: 0;
+}
+li span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff9f4;
+  border: 1px solid #e7cdb7;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  background: #e8cdb5;
+  top: 14px;
+  left: 36px;
+  right: 6px;
+}
+li.done:after,
+.done span,
+[aria-current] span {
+  background: var(--color-accent);
+  border-color: transparent;
+  color: white;
+}
+[aria-current] span {
+  box-shadow: 0 0 0 5px #ff621721;
+}
+.done,
+[aria-current] {
+  color: #352919;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  table-layout: fixed;
+}
+th,
+td {
+  padding: 19px 10px;
+  border-block-start: 1px solid #ededed;
+}
+th {
+  background: #f8f9fa;
+  font-size: 12px;
+  color: var(--color-muted);
+  font-weight: 650;
+  padding-block: 12px;
+}
+th span,
+td small {
+  display: block;
+  color: #777e86;
+  font-weight: 500;
+}
+td small {
+  margin-top: 5px;
+  font-size: 12px;
+}
+th:first-child,
+td:first-child {
+  width: 5%;
+  text-align: center;
+  color: #81858b;
+}
+th:nth-child(2) {
+  width: 23%;
+}
+th:nth-child(3) {
+  width: 26%;
+}
+td:nth-child(3),
+td:nth-child(6) {
+  font-weight: 750;
+}
+th:nth-child(4) {
+  width: 8%;
+}
+th:nth-child(5),
+th:nth-child(6) {
+  width: 11%;
+}
+:is(th, td):nth-child(n + 4):nth-child(-n + 6) {
+  text-align: right;
+  white-space: nowrap;
+}
+:is(th, td):last-child {
+  padding-left: 3%;
+  padding-right: 16px;
+}
+td:last-child {
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .progress {
+    background-position:
+      right top 18px,
+      center;
+    background-size: 35%, cover;
+  }
+  table {
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 900px) {
+  .progress {
+    background-size: 260px, cover;
+  }
+  thead {
+    display: none;
+  }
+  table,
+  tbody,
+  td {
+    display: block;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 18px 20px;
+    gap: 14px 6px;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  td,
+  td:first-child,
+  td:last-child {
+    border: 0;
+    padding: 0 !important;
+    width: auto;
+    text-align: left !important;
+  }
+  td:first-child {
+    position: absolute;
+    right: 20px;
+    top: 16px;
+  }
+  td:first-child:before {
+    content: "№ ";
+  }
+  td:nth-child(2),
+  td:nth-child(3),
+  td:last-child {
+    grid-column: 1/-1;
+    font-size: 14px;
+  }
+  td:nth-child(2) {
+    padding-right: 45px !important;
+  }
+  td:before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--color-muted);
+    display: block;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  td:first-child:before {
+    display: inline;
+  }
+  td:nth-child(2):before {
+    content: "Ваша заявка";
+  }
+  td:nth-child(3):before {
+    content: "Предложение поставщика";
+  }
+  td small {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 620px) {
+  .progress {
+    background-size: 110px, cover;
+    background-position:
+      right 2px top 3px,
+      center;
+  }
+  li {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+  li:last-child {
+    flex: 0 0 50px;
+  }
+  li span {
+    height: 24px;
+    width: 24px;
+    font-size: 12px;
+  }
+  li:not(:last-child):after {
+    top: 11px;
+    left: 29px;
+  }
+}
