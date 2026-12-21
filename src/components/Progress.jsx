@@ -1,5 +1,5 @@
 import Icon from "./Icon";
-import { scenarios, stages } from "../order";
+import { scenarios, stages } from "../utils/order";
 
 export default function Progress({ stage, items, count }) {
   const [, title, message] = scenarios[stage];

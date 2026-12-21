@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { money } from "../order";
+import { money } from "../utils/order";
 import Icon from "./Icon";
 import ProductRow from "./ProductRow";
 

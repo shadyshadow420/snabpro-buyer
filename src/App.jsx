@@ -4,8 +4,8 @@ import Profile from "./components/Profile";
 import Icon from "./components/Icon";
 import Overview from "./components/Overview";
 import Products from "./components/Products";
-import order from "./order.json";
-import { scenarios } from "./order";
+import order from "./data/order.json";
+import { scenarios } from "./utils/order";
 
 export default function App() {
   const [stage, setStage] = useState(1);

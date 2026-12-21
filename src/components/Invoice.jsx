@@ -1,5 +1,5 @@
 import Icon from "./Icon";
-import { money } from "../order";
+import { money } from "../utils/order";
 
 export default function Invoice({ stage, count, total, invoice }) {
   const notes = [
